@@ -1,0 +1,6 @@
+{
+  "version" : "0.5.0-draft",
+  "fhirVersion" : ["4.0.1"],
+  "date" : "20261208125633",
+  "name" : "nl.twiin.fhir.r4.workflow"
+}
