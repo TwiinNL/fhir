@@ -1,7 +1,7 @@
 # Build and publication image for IG Publisher -go-publish: mirrors the CI job of the IG
 # repositories (ubuntu-24.04, Temurin 21, Ruby 3.3, Node 22, SUSHI, IG Publisher 3.0.0).
 # Reproduces twiin-ig-publish:latest of 15-16 October 2026 (Ubuntu 24.04.5, Temurin 21.0.12.1+1,
-# Ruby 3.3.12 with Bundler 2.5.22, Node 22.23.3, SUSHI 3.21.0). Builds for arm64 and amd64.
+# Ruby 3.3.12 with Bundler 2.5.22, Node 22.23.3, SUSHI 3.21.1). Builds for arm64 and amd64.
 # The jars and the gems are not in the image: run.sh downloads the publisher (sha-256 checked)
 # and installs the gems of the Gemfile.lock of the IG repository.
 FROM ubuntu:24.04
@@ -37,4 +37,4 @@ RUN git clone --depth 1 https://github.com/rbenv/ruby-build.git /tmp/rb \
     && /tmp/rb/bin/ruby-build 3.3.12 /opt/ruby && rm -rf /tmp/rb
 
 ENV PATH=/opt/jdk/bin:/opt/node/bin:/opt/ruby/bin:$PATH
-RUN npm install -g fsh-sushi@3.21.0 && sushi --version && java -version && ruby -v && node -v
+RUN npm install -g fsh-sushi@3.21.1 && sushi --version && java -version && ruby -v && node -v
